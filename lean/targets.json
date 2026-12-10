@@ -24,6 +24,30 @@
           "value": "本题考察单次使用时统一的输出施密特数上界，在并行使用并合并对应各方后是否仍然成立。"
         }
       },
+      "review": {
+        "boundary_cases": "For d = 0 the strict inequality fails. For r = 0 and positive d, a density input would force a normalized vector of rank zero in a decomposition of weight one. The displayed restriction is therefore equivalent for the universal implication.",
+        "correspondence": {
+          "conclusion": "The target asserts membership of the regrouped tensor map in the same non-local class at squared local dimension and the same threshold. A disproof establishes the non-closure contemplated in the paper.",
+          "correspondence": "The matrix-unit tensor product realizes the tensor action and the index equivalence moves corresponding parties together. Finite convex decompositions express the exact Schmidt-number upper bound in Eq. (4).",
+          "definitions": "Section II before Eq. (2) provides CPTP, Section II.B and Eq. (4) characterize Schmidt number, and Section IV.A defines the non-local class on two equal-dimensional factors.",
+          "hypotheses": "Two complex-linear CPTP maps on the same bipartite matrix algebra must each exclude a product factorization into two CPTP maps and satisfy the output bound on all density matrices.",
+          "reviewer": "site-review-0UIJBhfDYl1SogWP4ZeZoHQLfRhSVmpf6mQTLlcaHlw",
+          "scope": "The archived specialization in TrureTuring issue 21802 uses the non-local class, equal dimensions and a shared fixed threshold for two copies. Section VI leaves those choices implicit.",
+          "source_statement": "Section VI, p. 16, first paragraph asks whether tensor non-closure, discussed immediately before for partially entanglement breaking channels, also occurs for partially entanglement annihilating channels."
+        },
+        "dependencies": "The target imports Mathlib and defines matrix tensoring, CPTP, non-local membership, Schmidt number at most r and regrouping in the frozen file. The separate solution adapter cites TrureTuring at a full commit SHA.",
+        "domains": "Local indices are Fin d and Fin (d * d). Channels act on complex matrix algebras and their Schmidt-number witnesses have finitely many real weights and normalized complex vectors.",
+        "evidence": {
+          "audit_sha256": "1cbdb27aa8d727ada1d8f28b1438cfbdbf9209d3bf91df6c8bd39d6df2f77b72",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1264cd5d432819fc0aff81f32a2c32bc26807140ece8d8bd3c307440bc45b7b"
+        },
+        "nonvacuity": "The fixed upstream declaration supplies a non-local qutrit replacement channel in the threshold-two class. Its two-copy output failure witnesses the negation of the universal closure assertion.",
+        "preparer": "site-publication-966cda9d0b03d3f89f3db00a26f2d949b356bda2",
+        "reviewer": "site-review-0UIJBhfDYl1SogWP4ZeZoHQLfRhSVmpf6mQTLlcaHlw",
+        "source_sha256": "5212f29087ba2e5f393657ec1fb690eb53ec337e0214b0df0b9f76218b4f6700",
+        "target_digest": "06a9b0d64cefe6d11eb822a47097e8ae02c551701a5dea77f345a4ba014456a2"
+      },
       "source": {
         "authors": [
           "Bivas Mallick",
@@ -36,7 +60,7 @@
         "revision": "966cda9d0b03d3f89f3db00a26f2d949b356bda2",
         "sha256": "5212f29087ba2e5f393657ec1fb690eb53ec337e0214b0df0b9f76218b4f6700"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "06a9b0d64cefe6d11eb822a47097e8ae02c551701a5dea77f345a4ba014456a2"
     }
   }
