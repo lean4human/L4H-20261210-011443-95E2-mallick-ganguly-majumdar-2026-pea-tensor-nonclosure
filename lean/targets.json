@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-011443-95E2-mallick-ganguly-majumdar-2026-pea-tensor-nonclosure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $d,r$ with $1\\le r<d$, let $E,F$ be two non-local $r$-partially entanglement annihilating channels on the matrices of $\\mathbb C^d\\otimes\\mathbb C^d$. Must their tensor product, with the two first parties grouped together and the two second parties grouped together, be non-local $r$-partially entanglement annihilating on the matrices of $\\mathbb C^{d^2}\\otimes\\mathbb C^{d^2}$?",
+          "title": "Tensor-product closure of non-local partially entanglement annihilating channels",
+          "value": "The question tests whether a uniform bound on output Schmidt number survives parallel uses across the bipartition that groups corresponding parties."
+        },
+        "zh": {
+          "statement": "设 $d,r$ 是满足 $1\\le r<d$ 的任意整数，$E,F$ 是作用在 $\\mathbb C^d\\otimes\\mathbb C^d$ 的矩阵代数上的两个非局域 $r$-部分纠缠湮灭信道。将两个第一方合为一方、两个第二方合为另一方后，张量积信道在 $\\mathbb C^{d^2}\\otimes\\mathbb C^{d^2}$ 的矩阵代数上是否仍是非局域 $r$-部分纠缠湮灭信道？",
+          "title": "非局域部分纠缠湮灭信道的张量积闭包问题",
+          "value": "本题考察单次使用时统一的输出施密特数上界，在并行使用并合并对应各方后是否仍然成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bivas Mallick",
+          "Nirman Ganguly",
+          "A. S. Majumdar"
+        ],
+        "locator": "§VI (Conclusions), printed and PDF p. 16, first paragraph, sentence beginning “We have also shown that”.",
+        "path": "README.md",
+        "prior_credit": "Mallick, Ganguly, and Majumdar pose the tensor-product question after discussing partially entanglement breaking channels. TrureTuring's fixed Lean declaration refutes aligned tensor-product closure of the non-local class using two copies of a channel with local dimension 3 and threshold 2.",
+        "revision": "966cda9d0b03d3f89f3db00a26f2d949b356bda2",
+        "sha256": "5212f29087ba2e5f393657ec1fb690eb53ec337e0214b0df0b9f76218b4f6700"
+      },
+      "state": "preparing",
+      "target_digest": "06a9b0d64cefe6d11eb822a47097e8ae02c551701a5dea77f345a4ba014456a2"
+    }
+  }
 }
