@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $d,r$ with $1\\le r<d$, let $E,F$ be two non-local $r$-partially entanglement annihilating channels on the matrices of $\\mathbb C^d\\otimes\\mathbb C^d$. Must their tensor product, with the two first parties grouped together and the two second parties grouped together, be non-local $r$-partially entanglement annihilating on the matrices of $\\mathbb C^{d^2}\\otimes\\mathbb C^{d^2}$?",
+      "id": "closure-quantifiers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d r : ℕ) (E F : MGMPeaMap (Fin d × Fin d)),\n    mgmPeaIsPEA d r E → mgmPeaIsPEA d r F →\n      mgmPeaIsPEA (d * d) r (mgmPeaAlignedTensor E F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_d(\\mathbb C)$ be the algebra of $d\\times d$ complex matrices. A channel on $M_d(\\mathbb C)\\otimes M_d(\\mathbb C)$ is a completely positive, trace-preserving complex-linear endomorphism. Complete positivity means that tensoring with the identity map on any finite matrix algebra preserves positive semidefiniteness.",
+      "id": "channel-cptp",
+      "lean_fragment": "def mgmPeaCPTP {A : Type} [Fintype A] [DecidableEq A] (E : MGMPeaMap A) : Prop :=\n  (∀ (k : ℕ) ⦃X : Matrix (A × Fin k) (A × Fin k) ℂ⦄,\n    X.PosSemidef → (mgmPeaTensor E (LinearMap.id : MGMPeaMap (Fin k)) X).PosSemidef) ∧\n  ∀ X, (E X).trace = X.trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The channel is non-local if it cannot be written as the tensor product of two channels on $M_d(\\mathbb C)$.",
+      "id": "nonlocal-factorization",
+      "lean_fragment": "def mgmPeaIsPEA (d r : ℕ) (E : MGMPeaMap (Fin d × Fin d)) : Prop :=\n  mgmPeaCPTP E ∧\n    (¬ ∃ E₁ E₂ : MGMPeaMap (Fin d), mgmPeaCPTP E₁ ∧ mgmPeaCPTP E₂ ∧\n      E = mgmPeaTensor E₁ E₂) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $r$-partially entanglement annihilating if every positive semidefinite trace-one input has an output of Schmidt number at most $r$.",
+      "id": "all-density-outputs",
+      "lean_fragment": "    r < d ∧ ∀ ρ : MGMPeaOp d, ρ.PosSemidef → ρ.trace = 1 → mgmPeaSchmidtNumberLE (E ρ) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This bound means that the output is a finite convex combination of projectors onto unit vectors of Schmidt rank at most $r$.",
+      "id": "schmidt-bound",
+      "lean_fragment": "def mgmPeaSchmidtNumberLE {d : ℕ} (ρ : MGMPeaOp d) (r : ℕ) : Prop :=\n  ∃ (n : ℕ) (p : Fin n → ℝ) (v : Fin n → Fin d × Fin d → ℂ),\n    (∀ k, ∑ x : Fin d × Fin d, ‖v k x‖ ^ 2 = 1) ∧\n    (∀ k, 0 ≤ p k) ∧ (∑ k, p k) = 1 ∧\n    (∀ k, (Matrix.of (fun i j : Fin d => v k (i, j))).rank ≤ r) ∧\n    ρ = ∑ k, (p k : ℂ) • Matrix.of (fun i j => v k i * star (v k j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For copies $B_1B_2$ and $B'_1B'_2$, the tensor-product channel uses the split $B_1B'_1\\mid B_2B'_2$. Its input can be any density matrix on the resulting bipartite space, and the output is tested against the same $r$.",
+      "id": "aligned-product",
+      "lean_fragment": "noncomputable def mgmPeaAlignedTensor {d : ℕ}\n    (E F : MGMPeaMap (Fin d × Fin d)) : MGMPeaMap (Fin (d * d) × Fin (d * d)) :=\n  let regroup := (Equiv.prodProdProdComm (Fin d) (Fin d) (Fin d) (Fin d)).trans\n    (Equiv.prodCongr finProdFinEquiv finProdFinEquiv)\n  let reindex := Matrix.reindexLinearEquiv ℂ ℂ regroup regroup\n  reindex.toLinearMap.comp ((mgmPeaTensor E F).comp reindex.symm.toLinearMap)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-966cda9d0b03d3f89f3db00a26f2d949b356bda2",
+  "reading": {
+    "en": {
+      "contribution": "The target records universal same-threshold closure for two non-local partially entanglement annihilating channels with a common local dimension. The tensor channel is tested on arbitrary density matrices across the aligned split.",
+      "credit": "Bivas Mallick, Nirman Ganguly, and A. S. Majumdar pose the tensor-product question in Section VI of arXiv:2411.19315v2. TrureTuring issue 21802 registers the aligned non-local scope, and the pinned result refutes it.",
+      "motivation": "A channel can impose a uniform bound on the Schmidt number of all its outputs. The question is whether that bound survives parallel use across the bipartition that groups corresponding parties.",
+      "statement": "For every pair of integers $d,r$ with $1\\le r<d$, let $E,F$ be two non-local $r$-partially entanglement annihilating channels on the matrices of $\\mathbb C^d\\otimes\\mathbb C^d$. Must their tensor product, with the two first parties grouped together and the two second parties grouped together, be non-local $r$-partially entanglement annihilating on the matrices of $\\mathbb C^{d^2}\\otimes\\mathbb C^{d^2}$?",
+      "title": "Tensor-product closure of non-local partially entanglement annihilating channels"
+    },
+    "zh": {
+      "contribution": "目标刻画两个局部维数相同的非局域部分纠缠湮灭信道在同一阈值下的普遍闭包性。张量积信道须在对齐分割下接受所有密度矩阵的检验。",
+      "credit": "Bivas Mallick、Nirman Ganguly 与 A. S. Majumdar 在 arXiv:2411.19315v2 第 VI 节提出张量积问题。TrureTuring 第 21802 号议题固定非局域类别的对齐范围，固定声明 result 否证其闭包性。",
+      "motivation": "部分纠缠湮灭信道对所有输出的施密特数施加统一上界。本题考察并行使用两个信道并合并对应各方后，这一上界是否仍然成立。",
+      "statement": "设 $d,r$ 是满足 $1\\le r<d$ 的任意整数，$E,F$ 是作用在 $\\mathbb C^d\\otimes\\mathbb C^d$ 的矩阵代数上的两个非局域 $r$-部分纠缠湮灭信道。将两个第一方合为一方、两个第二方合为另一方后，张量积信道在 $\\mathbb C^{d^2}\\otimes\\mathbb C^{d^2}$ 的矩阵代数上是否仍是非局域 $r$-部分纠缠湮灭信道？",
+      "title": "非局域部分纠缠湮灭信道的张量积闭包问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-011443-95E2-mallick-ganguly-majumdar-2026-pea-tensor-nonclosure",
+  "review_scope": {
+    "boundary_cases": "For d = 0 the strict inequality fails. For r = 0 and positive d, a density input would force a normalized vector of rank zero in a decomposition of weight one. The displayed restriction is therefore equivalent for the universal implication.",
+    "correspondence": {
+      "conclusion": "The target asserts membership of the regrouped tensor map in the same non-local class at squared local dimension and the same threshold. A disproof establishes the non-closure contemplated in the paper.",
+      "correspondence": "The matrix-unit tensor product realizes the tensor action and the index equivalence moves corresponding parties together. Finite convex decompositions express the exact Schmidt-number upper bound in Eq. (4).",
+      "definitions": "Section II before Eq. (2) provides CPTP, Section II.B and Eq. (4) characterize Schmidt number, and Section IV.A defines the non-local class on two equal-dimensional factors.",
+      "hypotheses": "Two complex-linear CPTP maps on the same bipartite matrix algebra must each exclude a product factorization into two CPTP maps and satisfy the output bound on all density matrices.",
+      "reviewer": "site-review-0UIJBhfDYl1SogWP4ZeZoHQLfRhSVmpf6mQTLlcaHlw",
+      "scope": "The archived specialization in TrureTuring issue 21802 uses the non-local class, equal dimensions and a shared fixed threshold for two copies. Section VI leaves those choices implicit.",
+      "source_statement": "Section VI, p. 16, first paragraph asks whether tensor non-closure, discussed immediately before for partially entanglement breaking channels, also occurs for partially entanglement annihilating channels."
+    },
+    "dependencies": "The target imports Mathlib and defines matrix tensoring, CPTP, non-local membership, Schmidt number at most r and regrouping in the frozen file. The separate solution adapter cites TrureTuring at a full commit SHA.",
+    "domains": "Local indices are Fin d and Fin (d * d). Channels act on complex matrix algebras and their Schmidt-number witnesses have finitely many real weights and normalized complex vectors.",
+    "nonvacuity": "The fixed upstream declaration supplies a non-local qutrit replacement channel in the threshold-two class. Its two-copy output failure witnesses the negation of the universal closure assertion.",
+    "preparer": "site-publication-966cda9d0b03d3f89f3db00a26f2d949b356bda2",
+    "reviewer": "site-review-0UIJBhfDYl1SogWP4ZeZoHQLfRhSVmpf6mQTLlcaHlw",
+    "source_sha256": "5212f29087ba2e5f393657ec1fb690eb53ec337e0214b0df0b9f76218b4f6700",
+    "target_digest": "06a9b0d64cefe6d11eb822a47097e8ae02c551701a5dea77f345a4ba014456a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bivas Mallick",
+      "Nirman Ganguly",
+      "A. S. Majumdar"
+    ],
+    "locator": "§VI (Conclusions), printed and PDF p. 16, first paragraph, sentence beginning “We have also shown that”.",
+    "path": "README.md",
+    "prior_credit": "Mallick, Ganguly, and Majumdar pose the tensor-product question after discussing partially entanglement breaking channels. TrureTuring's fixed Lean declaration refutes aligned tensor-product closure of the non-local class using two copies of a channel with local dimension 3 and threshold 2.",
+    "revision": "966cda9d0b03d3f89f3db00a26f2d949b356bda2",
+    "sha256": "5212f29087ba2e5f393657ec1fb690eb53ec337e0214b0df0b9f76218b4f6700"
+  },
+  "source_digest": "5212f29087ba2e5f393657ec1fb690eb53ec337e0214b0df0b9f76218b4f6700",
+  "sources": {
+    "README.md": {
+      "sha256": "5212f29087ba2e5f393657ec1fb690eb53ec337e0214b0df0b9f76218b4f6700"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nabbrev MGMPeaMap (A : Type) := Matrix A A ℂ →ₗ[ℂ] Matrix A A ℂ\n\n/-- Tensor product of matrix maps, expressed using the two matrix-unit bases. -/\nnoncomputable def mgmPeaTensor {A C : Type}\n    [Fintype A] [DecidableEq A] [Fintype C] [DecidableEq C]\n    (E : MGMPeaMap A) (F : MGMPeaMap C) : MGMPeaMap (A × C) :=\n  let basis := Module.Basis.tensorProduct (Matrix.stdBasis ℂ A A) (Matrix.stdBasis ℂ C C)\n  let tensorMatrix := LinearMap.toMatrix basis basis (TensorProduct.map E F)\n  let regroup := Equiv.prodProdProdComm A A C C\n  let productBasis := Matrix.stdBasis ℂ (A × C) (A × C)\n  Matrix.toLin productBasis productBasis (Matrix.reindex regroup regroup tensorMatrix)\n\n/-- Complete positivity under every finite identity amplification, and trace preservation. -/\ndef mgmPeaCPTP {A : Type} [Fintype A] [DecidableEq A] (E : MGMPeaMap A) : Prop :=\n  (∀ (k : ℕ) ⦃X : Matrix (A × Fin k) (A × Fin k) ℂ⦄,\n    X.PosSemidef → (mgmPeaTensor E (LinearMap.id : MGMPeaMap (Fin k)) X).PosSemidef) ∧\n  ∀ X, (E X).trace = X.trace\n\nabbrev MGMPeaOp (d : ℕ) := Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ\n\n/-- A finite convex decomposition into unit pure states of Schmidt rank at most r. -/\ndef mgmPeaSchmidtNumberLE {d : ℕ} (ρ : MGMPeaOp d) (r : ℕ) : Prop :=\n  ∃ (n : ℕ) (p : Fin n → ℝ) (v : Fin n → Fin d × Fin d → ℂ),\n    (∀ k, ∑ x : Fin d × Fin d, ‖v k x‖ ^ 2 = 1) ∧\n    (∀ k, 0 ≤ p k) ∧ (∑ k, p k) = 1 ∧\n    (∀ k, (Matrix.of (fun i j : Fin d => v k (i, j))).rank ≤ r) ∧\n    ρ = ∑ k, (p k : ℂ) • Matrix.of (fun i j => v k i * star (v k j))\n\n/-- The non-local class in IV.A of Mallick, Ganguly and Majumdar. -/\ndef mgmPeaIsPEA (d r : ℕ) (E : MGMPeaMap (Fin d × Fin d)) : Prop :=\n  mgmPeaCPTP E ∧\n    (¬ ∃ E₁ E₂ : MGMPeaMap (Fin d), mgmPeaCPTP E₁ ∧ mgmPeaCPTP E₂ ∧\n      E = mgmPeaTensor E₁ E₂) ∧\n    r < d ∧ ∀ ρ : MGMPeaOp d, ρ.PosSemidef → ρ.trace = 1 → mgmPeaSchmidtNumberLE (E ρ) r\n\n/-- Group the two first parties together, and the two second parties together. -/\nnoncomputable def mgmPeaAlignedTensor {d : ℕ}\n    (E F : MGMPeaMap (Fin d × Fin d)) : MGMPeaMap (Fin (d * d) × Fin (d * d)) :=\n  let regroup := (Equiv.prodProdProdComm (Fin d) (Fin d) (Fin d) (Fin d)).trans\n    (Equiv.prodCongr finProdFinEquiv finProdFinEquiv)\n  let reindex := Matrix.reindexLinearEquiv ℂ ℂ regroup regroup\n  reindex.toLinearMap.comp ((mgmPeaTensor E F).comp reindex.symm.toLinearMap)\n\n/-- Closure under the aligned tensor product at the same Schmidt-number threshold. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d r : ℕ) (E F : MGMPeaMap (Fin d × Fin d)),\n    mgmPeaIsPEA d r E → mgmPeaIsPEA d r F →\n      mgmPeaIsPEA (d * d) r (mgmPeaAlignedTensor E F)\n",
+    "state": "preparing",
+    "target_digest": "06a9b0d64cefe6d11eb822a47097e8ae02c551701a5dea77f345a4ba014456a2"
+  },
+  "target_id": "proposition"
+}
