@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The conjunct r < d forces positive dimension. For r = 0 a trace-one basis projector would require a convex decomposition into normalized vectors of coefficient rank zero, which is impossible.",
+      "clause": "closure-quantifiers",
+      "conclusion": "The implication asserts membership in the same non-local class for the regrouped product at local dimension d squared and the original threshold.",
+      "definitions": "The local Hilbert factors are indexed by Fin d and the map type is the endomorphism of the complex matrix algebra of their product.",
+      "dependencies": "The target uses the local membership and regrouping definitions in the frozen Mathlib file. Their component conditions are audited below.",
+      "hypotheses": "The two successive premises assert that each channel satisfies mgmPeaIsPEA at the shared dimension and threshold.",
+      "nonvacuity": "The fixed upstream replacement_pea and its correspondence supply both hypotheses for d = 3 and r = 2 by choosing the same replacement channel twice.",
+      "quantifiers": "Every admissible local dimension and threshold and every pair of maps at that shared dimension appear in the universal statement. The pair may contain the same map twice.",
+      "scope_and_credit": "The paper asks whether non-closure occurs. The target registers the universal closure assertion in the scope of TrureTuring issue 21802, so a disproof answers that question affirmatively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-dimensional ancillary test is automatic. At ancillary dimension one, the positivity condition includes ordinary positivity.",
+      "clause": "channel-cptp",
+      "conclusion": "The map sends positive semidefinite matrices to positive semidefinite matrices under every finite identity amplification and preserves the trace.",
+      "definitions": "The matrices indexed by Fin d times Fin d identify with the tensor product algebra of the two single-party matrix spaces using the tensor matrix-unit basis.",
+      "dependencies": "The underlying map type is at line 5 and the matrix-unit tensor implementation is at lines 8–15. Swapping the ancillary and channel factors gives the order used in the paper.",
+      "hypotheses": "For complete positivity the premise is positive semidefiniteness of the amplified input. The trace equality has no input-state restriction.",
+      "nonvacuity": "Finite matrix algebras of positive dimension have positive semidefinite inputs, including normalized basis projectors. The identity and the cited replacement channel give examples of CPTP maps.",
+      "quantifiers": "The map is complex-linear by its type. Positivity of identity amplification is required for every finite ancillary dimension and each positive semidefinite matrix, and trace preservation is required on all matrices.",
+      "scope_and_credit": "Section II before Eq. (2) supplies the CPTP definition. The frozen target makes the underlying complex matrix spaces explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension restriction comes from the subsequent r < d conjunct. The same factorization test is applied on the enlarged parties in the conclusion.",
+      "clause": "nonlocal-factorization",
+      "conclusion": "The negated existence condition states exactly the failure of a product-channel factorization required for membership.",
+      "definitions": "A factorization must use the matrix-unit tensor product of two maps that both satisfy the CPTP definition.",
+      "dependencies": "The factor maps use the single-party matrix map type and the identical mgmPeaCPTP predicate used for the bipartite map.",
+      "hypotheses": "Both factors must be channels, and their tensor product must equal the bipartite map on the full matrix algebra.",
+      "nonvacuity": "The registered replacement channel satisfies the non-locality hypothesis. Product identity channels are excluded by the same factorization condition.",
+      "quantifiers": "Non-locality denies an existential pair of maps on the two single-party matrix algebras of the same local dimension.",
+      "scope_and_credit": "Section IV.A defines non-locality by failure of product-channel factorization and treats the 2-locally partially entanglement annihilating class in a separate definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive local dimension, a trace-one projector onto a product basis vector is an eligible input. Mixed density matrices also satisfy the input definition.",
+      "clause": "all-density-outputs",
+      "conclusion": "For each such input the channel output admits a decomposition certifying Schmidt number at most the requested threshold.",
+      "definitions": "MGMPeaOp d denotes complex matrices indexed by both parties. The two conditions on rho characterize density matrices.",
+      "dependencies": "The output bound invokes mgmPeaSchmidtNumberLE, and positivity and trace are the Mathlib matrix predicates used in the CPTP definition.",
+      "hypotheses": "Each quantified input is subject to positive semidefiniteness and trace one. The ambient membership predicate also supplies CPTP, non-locality and r < d.",
+      "nonvacuity": "The fixed local-dimension-three replacement channel meets the universal bound at threshold two, and its aligned product fails the same bound on a density input.",
+      "quantifiers": "The output bound is required for every bipartite matrix that is positive semidefinite and has trace one.",
+      "scope_and_credit": "The equality of the tested bipartition with the internal bipartition of B is the distinction drawn between PEA and PEB in Section IV.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty family cannot have weight sum one. A normalized vector has nonzero coefficient matrix, so rank zero is incompatible with a term of the specified form.",
+      "clause": "schmidt-bound",
+      "conclusion": "The output matrix equals the weighted sum of those pure-state projectors, which witnesses the minimum-of-maximum characterization in Eq. (4).",
+      "definitions": "The Schmidt rank is the rank of the coefficient matrix in product coordinates. The pure-state projector has entries v i times the complex conjugate of v j.",
+      "dependencies": "Mathlib supplies coefficient-matrix rank, the complex star operation, finite sums and scalar multiplication. The target gives the convex decomposition explicitly.",
+      "hypotheses": "The convex decomposition requires unit vectors and nonnegative weights summing to one. The input to this predicate is the channel output.",
+      "nonvacuity": "A projector of coefficient rank at most r has a one-term witness of weight one. The fixed single-use replacement output provides an instance at r = 2.",
+      "quantifiers": "There exist finitely many real weights and complex vectors. Every vector satisfies normalization and a rank bound, and every weight is nonnegative.",
+      "scope_and_credit": "Section II.B, pp. 3–4 and Eq. (4), supply the Schmidt-number bound. The two directions of the solution adapter translate between raw and bundled unit vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For admissible d and r one has d at least two and r < d squared. The threshold remains defined on the enlarged factors.",
+      "clause": "aligned-product",
+      "conclusion": "The positive closure assertion tests the aligned product in dimension d squared at the original r, across the split joining first parties and joining second parties.",
+      "definitions": "The change of indices exchanges the middle two factors and combines the corresponding factors for each party using finProdFinEquiv.",
+      "dependencies": "mgmPeaTensor supplies the ordinary tensor action. The final line of wishpool_target_prop applies the output class to the conjugated matrix map.",
+      "hypotheses": "Each channel belongs to the non-local class on its own two-party copy. The tensor channel acts after undoing regrouping of its input and its output is regrouped again.",
+      "nonvacuity": "The fixed witness in dimension three acts on regrouped parties of dimension nine, and a trace-one pure-state input to that product displays failure of the threshold-two bound.",
+      "quantifiers": "The same regrouping is fixed for every pair of channels with shared dimension d. The resulting membership test quantifies over every regrouped density input.",
+      "scope_and_credit": "The source asks about tensor products in Section VI. Issue 21802 and the fixed alignedTensor declaration supply the explicit same-dimension, same-threshold bipartition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1264cd5d432819fc0aff81f32a2c32bc26807140ece8d8bd3c307440bc45b7b",
+  "repository": "lean4human/L4H-20261210-011443-95E2-mallick-ganguly-majumdar-2026-pea-tensor-nonclosure",
+  "reviewer_operation": "site-review-0UIJBhfDYl1SogWP4ZeZoHQLfRhSVmpf6mQTLlcaHlw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover both input channels and their quantifiers, the complex matrix domain and CPTP condition, non-local factorization, the all-density-input Schmidt-number bound, the convex pure-state witnesses and the aligned output at squared dimension with unchanged threshold. Section VI supplies the question, Section II and Section IV.A supply the terms, and TrureTuring issue 21802 fixes the explicit scope of the registered closure assertion. The frozen README gives the precise specialization used by the Lean target.",
+  "source_digest": "5212f29087ba2e5f393657ec1fb690eb53ec337e0214b0df0b9f76218b4f6700",
+  "target_id": "proposition"
+}
