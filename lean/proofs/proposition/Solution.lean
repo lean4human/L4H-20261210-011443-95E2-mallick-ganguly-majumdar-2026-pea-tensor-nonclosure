@@ -2,9 +2,23 @@
 import Target
 import D5.S3.Quantum.Entanglement.SchmidtNumber.PartiallyEntanglementAnnihilatingTensorRefutation
 
+open D5.S3.Quantum.Foundation.FiniteKrausChannel.PhyslibLeaf
+open D5.S3.Quantum.QuantumChannels.ChannelAssemblageLOSRRefutation (IsCPTP)
 open D5.S3.Quantum.Entanglement.TavakoliMorelliIncompleteEAM (SchmidtNumberLE)
 open D5.S3.Quantum.Entanglement.SchmidtNumber.PartiallyEntanglementAnnihilatingTensorRefutation
-  (IsPEA alignedTensor result)
+  (NonLocal IsPEA alignedTensor claim result)
+
+set_option maxRecDepth 4096 in
+private theorem mgmPeaTensor_eq_kron {A C : Type}
+    [Fintype A] [DecidableEq A] [Fintype C] [DecidableEq C]
+    (E : MGMPeaMap A) (F : MGMPeaMap C) :
+    mgmPeaTensor E F = MatrixMap.kron E F := by
+  rfl
+
+set_option maxRecDepth 4096 in
+private theorem mgmPeaCPTP_iff {A : Type} [Fintype A] [DecidableEq A] (E : MGMPeaMap A) :
+    mgmPeaCPTP E ↔ IsCPTP E := by
+  rfl
 
 private theorem mgmPeaSchmidtNumberLE_iff {d r : ℕ} (ρ : MGMPeaOp d) :
     mgmPeaSchmidtNumberLE ρ r ↔ SchmidtNumberLE ρ r := by
@@ -20,19 +34,20 @@ private theorem mgmPeaSchmidtNumberLE_iff {d r : ℕ} (ρ : MGMPeaOp d) :
 
 private theorem mgmPeaIsPEA_iff {d r : ℕ} (E : MGMPeaMap (Fin d × Fin d)) :
     mgmPeaIsPEA d r E ↔ IsPEA d r E := by
-  constructor
-  · rintro ⟨hcptp, hnonlocal, hlt, houtput⟩
-    exact ⟨hcptp, hnonlocal, hlt, fun ρ hpos htr =>
-      (mgmPeaSchmidtNumberLE_iff (E ρ)).mp (houtput ρ hpos htr)⟩
-  · rintro ⟨hcptp, hnonlocal, hlt, houtput⟩
-    exact ⟨hcptp, hnonlocal, hlt, fun ρ hpos htr =>
-      (mgmPeaSchmidtNumberLE_iff (E ρ)).mpr (houtput ρ hpos htr)⟩
+  unfold mgmPeaIsPEA IsPEA NonLocal
+  simp only [mgmPeaCPTP_iff, mgmPeaTensor_eq_kron, mgmPeaSchmidtNumberLE_iff]
+
+private theorem mgmPeaAlignedTensor_eq {d : ℕ} (E F : MGMPeaMap (Fin d × Fin d)) :
+    mgmPeaAlignedTensor E F = alignedTensor E F := by
+  unfold mgmPeaAlignedTensor alignedTensor
+  rw [mgmPeaTensor_eq_kron]
 
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
+  unfold wishpool_target_prop at h
   apply result
+  unfold claim
   intro d r E F hE hF
-  have haligned : mgmPeaAlignedTensor E F = alignedTensor E F := rfl
-  rw [← haligned]
+  rw [← mgmPeaAlignedTensor_eq E F]
   exact (mgmPeaIsPEA_iff (mgmPeaAlignedTensor E F)).mp
     (h d r E F ((mgmPeaIsPEA_iff E).mpr hE) ((mgmPeaIsPEA_iff F).mpr hF))
